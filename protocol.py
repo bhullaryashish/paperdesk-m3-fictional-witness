@@ -8,12 +8,12 @@ import zipfile
 REPO = "bhullaryashish/paperdesk-m3-fictional-witness"
 RID = "1517128156"
 OWNER = "309675385"
-REF = "refs/heads/main"
+REF = "refs/heads/m3c-v2-4-fictional"
 EPOCH = "fictional-m3c-v1"
 FIXTURE = {"operation": "weighted-sum-v1", "values": [7,11,13,17]}
-PROJECT_ID_SHA256 = "70c63ab7cfdd1fdaa9477db08f870d26d5820c08d26ed848da4e130e727b3302"
-PROJECT_NUMBER_SHA256 = "bbea5a233996853bb22ebf427fac2106297c5d34cdedc143f14a0659995b81b2"
-LOG_VIEW_SHA256 = "4d15203037c25b02875210d5993e3a0093792de857237b9eb0ebd62662100bda"
+PROJECT_ID_SHA256 = "b50286254fbf65f5d8e62af5abf42188e5ef8000521ff747558155c333625b82"
+PROJECT_NUMBER_SHA256 = "c0adc9bb6972a6d383b40cfeae3566f57fbb77a3db1e4ed269c9ca74b92c37fc"
+LOG_VIEW_SHA256 = "e1676af832469a05b8719e7ced4224e40e6dc3a4bbdf5ee732ac0aeca8826bae"
 MAX_HTTP = 36
 MAX_CLOUD_WRITES = 2
 MAX_BYTES = 64 * 1024
@@ -484,7 +484,7 @@ def provider_receipt(net,ctx,token,role,run_id,expected_sha):
     check(str(run.get("id"))==run_id and run.get("run_attempt")==1 and
           run.get("head_sha")==ctx["source_sha"] and run.get("event")=="workflow_dispatch" and
           run.get("status")=="completed" and run.get("conclusion")=="success" and
-          run.get("path")==f".github/workflows/{role}.yml" and run.get("head_branch")=="main" and
+          run.get("path")==f".github/workflows/{role}.yml" and run.get("head_branch")=="m3c-v2-4-fictional" and
           str(run.get("actor",{}).get("id"))==OWNER and str(run.get("triggering_actor",{}).get("id"))==OWNER and
           str(run.get("repository",{}).get("id"))==RID,"PROVIDER_RUN_HOLD")
     # Retrieve exact provider artifact, never trust pasted receipt bytes.
